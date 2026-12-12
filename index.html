@@ -1,0 +1,958 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pink Blossom Store | Online Shop</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+  font-family: 'DM Sans', sans-serif;
+}
+
+.serif {
+  font-family: 'Playfair Display', serif;
+}
+
+body {
+  background: #fff9fb;
+}
+
+.pink-gradient {
+  background: linear-gradient(135deg, #f9dce8, #f3c4d8, #fceaf1);
+}
+
+.hero-gradient {
+  background: linear-gradient(120deg, #f8dce8, #eebbd0, #f9e8ef);
+}
+
+.product-card {
+  transition: all .3s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 14px 35px rgba(190,100,140,.13);
+}
+
+.pink-button {
+  background: #d982a6;
+  transition: .25s;
+}
+
+.pink-button:hover {
+  background: #c56d94;
+}
+
+.soft-shadow {
+  box-shadow: 0 8px 30px rgba(190,100,140,.10);
+}
+
+.modal-bg {
+  backdrop-filter: blur(4px);
+}
+
+.social-icon {
+  width: 21px;
+  height: 21px;
+}
+
+input, textarea {
+  box-sizing: border-box;
+}
+</style>
+</head>
+
+<body class="text-slate-700 min-h-screen flex flex-col">
+
+<!-- NAVBAR -->
+<header class="bg-white/95 sticky top-0 z-30 border-b border-pink-100 shadow-sm">
+  <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+
+    <a href="#" class="flex items-center gap-2">
+      <span class="text-3xl">🌷</span>
+      <div>
+        <h1 class="serif text-xl md:text-2xl font-bold text-pink-600">
+          Pink Blossom
+        </h1>
+        <p class="text-[9px] tracking-[3px] text-pink-400">
+          BEAUTY IN EVERY DETAIL
+        </p>
+      </div>
+    </a>
+
+    <div class="flex items-center gap-3">
+
+      <!-- INSTAGRAM ICON -->
+      <a href="https://www.instagram.com/fashion.store_30/"
+         target="_blank"
+         rel="noopener noreferrer"
+         aria-label="Instagram"
+         class="p-2 rounded-full bg-pink-50 text-pink-600 hover:bg-pink-100">
+
+        <svg class="social-icon" viewBox="0 0 24 24"
+             fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="18" height="18" rx="5"/>
+          <circle cx="12" cy="12" r="4"/>
+          <circle cx="18" cy="6" r="1" fill="currentColor"/>
+        </svg>
+      </a>
+
+      <!-- CART ICON -->
+      <button onclick="toggleCart()"
+        class="relative p-2.5 rounded-full bg-pink-100 text-pink-700 hover:bg-pink-200"
+        aria-label="Keranjang belanja">
+
+        <svg class="w-6 h-6" fill="none" stroke="currentColor"
+             viewBox="0 0 24 24" stroke-width="1.8">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M3 3h2l2.5 12.5a2 2 0 002 1.5h8a2 2 0 002-1.5L21 8H6"/>
+          <circle cx="10" cy="21" r="1"/>
+          <circle cx="18" cy="21" r="1"/>
+        </svg>
+
+        <span id="cart-count"
+          class="absolute -top-1 -right-1 bg-rose-500 text-white text-[10px] font-bold rounded-full w-5 h-5 flex items-center justify-center">
+          0
+        </span>
+      </button>
+
+    </div>
+  </div>
+</header>
+
+<!-- MAIN -->
+<main class="flex-1">
+
+  <!-- HERO BANNER -->
+  <section class="max-w-7xl mx-auto px-4 pt-7">
+
+    <div class="hero-gradient rounded-3xl overflow-hidden relative soft-shadow">
+
+      <div class="grid md:grid-cols-2 items-center">
+
+        <div class="p-7 md:p-12 relative z-10">
+
+          <span class="inline-block bg-white/70 text-pink-600 px-4 py-2 rounded-full text-xs font-bold mb-5">
+            ♡ WELCOME TO OUR STORE ♡
+          </span>
+
+          <h2 class="serif text-4xl md:text-6xl font-bold text-pink-800 leading-tight">
+            Find Your
+            <span class="text-rose-500 italic">Lovely</span>
+            Style!
+          </h2>
+
+          <p class="text-pink-800/75 mt-4 text-sm md:text-base leading-relaxed max-w-md">
+            Temukan berbagai produk pilihan dengan harga terbaik.
+            Belanja lebih mudah, nyaman, dan menyenangkan bersama kami.
+          </p>
+
+          <a href="#katalog"
+            class="inline-block mt-7 bg-white text-pink-700 px-7 py-3 rounded-full font-bold text-sm shadow hover:bg-pink-50 transition">
+            Belanja Sekarang ♡
+          </a>
+
+          <p class="text-xs text-pink-700/70 mt-5">
+            ✨ Lovely products, lovely prices!
+          </p>
+
+        </div>
+
+        <div class="flex justify-center items-center p-5 md:p-8">
+          <div class="bg-white/40 rounded-full p-5 md:p-8">
+            <div class="bg-white rounded-full w-48 h-48 md:w-72 md:h-72 flex items-center justify-center shadow-xl">
+              <span class="text-8xl md:text-9xl">🎀</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- KEUNGGULAN -->
+  <section class="max-w-7xl mx-auto px-4 py-8">
+
+    <div class="grid grid-cols-3 gap-3">
+
+      <div class="bg-white rounded-2xl p-4 text-center soft-shadow">
+        <span class="text-2xl">💗</span>
+        <p class="text-xs font-bold text-pink-700 mt-2">Produk Pilihan</p>
+      </div>
+
+      <div class="bg-white rounded-2xl p-4 text-center soft-shadow">
+        <span class="text-2xl">📦</span>
+        <p class="text-xs font-bold text-pink-700 mt-2">Belanja Mudah</p>
+      </div>
+
+      <div class="bg-white rounded-2xl p-4 text-center soft-shadow">
+        <span class="text-2xl">💌</span>
+        <p class="text-xs font-bold text-pink-700 mt-2">Order via WA</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- KATALOG PRODUK -->
+  <section id="katalog" class="max-w-7xl mx-auto px-4 py-7">
+
+    <div class="text-center mb-8">
+
+      <p class="text-pink-500 text-xs font-bold tracking-[3px]">
+        OUR COLLECTION
+      </p>
+
+      <h2 class="serif text-3xl md:text-4xl font-bold text-pink-800 mt-2">
+        Lovely Products
+      </h2>
+
+      <p class="text-slate-500 text-sm mt-2">
+        Pilih produk favoritmu dan nikmati pengalaman berbelanja.
+      </p>
+
+    </div>
+
+    <div id="product-loading" class="text-center py-12">
+      <div class="text-4xl animate-pulse">🌸</div>
+      <p class="text-pink-500 text-sm mt-3">
+        Sedang memuat produk...
+      </p>
+    </div>
+
+    <div id="product-error"
+      class="hidden text-center bg-white p-6 rounded-2xl text-rose-500">
+      Gagal memuat katalog. Periksa koneksi atau pengaturan database.
+      <button onclick="loadProducts()"
+        class="block mx-auto mt-3 underline text-sm">
+        Coba lagi
+      </button>
+    </div>
+
+    <div id="product-grid"
+      class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 hidden">
+    </div>
+
+    <div id="empty-products"
+      class="hidden text-center py-12 text-slate-400">
+      <span class="text-4xl">🛍️</span>
+      <p class="mt-3">Belum ada produk tersedia.</p>
+    </div>
+
+  </section>
+
+  <!-- PROMO INSTAGRAM -->
+  <section class="max-w-7xl mx-auto px-4 py-8">
+
+    <div class="bg-pink-100 rounded-3xl p-7 md:p-10 text-center">
+
+      <span class="text-3xl">🎁</span>
+
+      <h3 class="serif text-2xl font-bold text-pink-800 mt-3">
+        A Little Treat for You!
+      </h3>
+
+      <p class="text-pink-700 text-sm mt-2">
+        Jangan lupa ikuti Instagram kami untuk melihat koleksi dan informasi produk terbaru.
+      </p>
+
+      <a href="https://www.instagram.com/fashion.store_30/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 mt-5 bg-white text-pink-700 font-bold text-sm px-6 py-3 rounded-full shadow-sm hover:bg-pink-50">
+
+        <svg class="social-icon" viewBox="0 0 24 24"
+             fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="18" height="18" rx="5"/>
+          <circle cx="12" cy="12" r="4"/>
+          <circle cx="18" cy="6" r="1" fill="currentColor"/>
+        </svg>
+
+        Follow @fashion.store_30
+      </a>
+
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="bg-white border-t border-pink-100 mt-8">
+
+  <div class="max-w-7xl mx-auto px-4 py-9 text-center">
+
+    <h3 class="serif text-2xl font-bold text-pink-600">
+      🌷 Pink Blossom Store
+    </h3>
+
+    <p class="text-xs text-slate-500 mt-2">
+      Thank you for shopping with us. Made with love ♡
+    </p>
+
+    <div class="flex justify-center gap-5 mt-5">
+
+      <!-- WHATSAPP -->
+      <a href="https://wa.me/6285337254613"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="flex items-center gap-2 text-green-600 text-sm font-semibold hover:text-green-700">
+
+        <svg class="social-icon" viewBox="0 0 24 24"
+             fill="currentColor">
+          <path d="M20.5 3.5A11.8 11.8 0 0012.1 0C5.6 0 .3 5.3.3 11.8c0 2.1.6 4.2 1.7 6L.2 24l6.4-1.7a12 12 0 005.5 1.4h.1c6.5 0 11.8-5.3 11.8-11.8 0-3.2-1.3-6.2-3.5-8.4zM12.1 21.7c-1.7 0-3.3-.4-4.7-1.3l-.3-.2-3.8 1 1-3.7-.3-.4a9.7 9.7 0 01-1.5-5.2c0-5.3 4.3-9.6 9.6-9.6 2.6 0 5 1 6.8 2.8a9.5 9.5 0 012.8 6.8c0 5.3-4.3 9.6-9.6 9.6z"/>
+          <path d="M17.4 14.5c-.3-.2-1.7-.8-2-.9-.3-.1-.5-.2-.7.2-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.2-.4-2.3-1.4-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.2-.7-1.6-1-2.1-.2-.5-.5-.4-.7-.4h-.6c-.2 0-.5.1-.8.4-.3.3-1.1 1-1.1 2.4 0 1.4 1.1 2.7 1.2 2.9.2.2 2.1 3.2 5.1 4.4.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.5-.4z"/>
+        </svg>
+
+        WhatsApp
+      </a>
+
+      <!-- INSTAGRAM -->
+      <a href="https://www.instagram.com/fashion.store_30/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="flex items-center gap-2 text-pink-600 text-sm font-semibold hover:text-pink-700">
+
+        <svg class="social-icon" viewBox="0 0 24 24"
+             fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="18" height="18" rx="5"/>
+          <circle cx="12" cy="12" r="4"/>
+          <circle cx="18" cy="6" r="1" fill="currentColor"/>
+        </svg>
+
+        Instagram
+      </a>
+
+    </div>
+
+    <p class="text-[11px] text-slate-400 mt-7">
+      © 2026 Pink Blossom Store. All Rights Reserved.
+    </p>
+
+  </div>
+</footer>
+
+<!-- FLOATING WHATSAPP -->
+<a href="https://wa.me/6285337254613"
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="Hubungi WhatsApp"
+  class="fixed bottom-5 right-5 z-40 bg-green-500 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-xl hover:bg-green-600 transition">
+
+  <svg class="w-7 h-7" viewBox="0 0 24 24"
+       fill="currentColor">
+    <path d="M20.5 3.5A11.8 11.8 0 0012.1 0C5.6 0 .3 5.3.3 11.8c0 2.1.6 4.2 1.7 6L.2 24l6.4-1.7a12 12 0 005.5 1.4h.1c6.5 0 11.8-5.3 11.8-11.8 0-3.2-1.3-6.2-3.5-8.4zM12.1 21.7c-1.7 0-3.3-.4-4.7-1.3l-.3-.2-3.8 1 1-3.7-.3-.4a9.7 9.7 0 01-1.5-5.2c0-5.3 4.3-9.6 9.6-9.6 2.6 0 5 1 6.8 2.8a9.5 9.5 0 012.8 6.8c0 5.3-4.3 9.6-9.6 9.6z"/>
+    <path d="M17.4 14.5c-.3-.2-1.7-.8-2-.9-.3-.1-.5-.2-.7.2-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.2-.4-2.3-1.4-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.2-.7-1.6-1-2.1-.2-.5-.5-.4-.7-.4h-.6c-.2 0-.5.1-.8.4-.3.3-1.1 1-1.1 2.4 0 1.4 1.1 2.7 1.2 2.9.2.2 2.1 3.2 5.1 4.4.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.5-.4z"/>
+  </svg>
+</a>
+
+<!-- MODAL KERANJANG -->
+<div id="cart-modal"
+  class="fixed inset-0 bg-black/40 modal-bg z-50 hidden justify-end">
+
+  <div class="bg-white w-full max-w-md h-full flex flex-col shadow-2xl">
+
+    <div class="p-5 border-b border-pink-100 flex justify-between items-center">
+
+      <div>
+        <h3 class="serif text-xl font-bold text-pink-700">
+          My Shopping Bag ♡
+        </h3>
+        <p class="text-xs text-slate-400">
+          Keranjang belanja kamu
+        </p>
+      </div>
+
+      <button onclick="toggleCart()"
+        class="text-2xl text-pink-400 hover:text-pink-700">
+        &times;
+      </button>
+
+    </div>
+
+    <div id="cart-items"
+      class="flex-1 p-5 overflow-y-auto space-y-3">
+    </div>
+
+    <div class="border-t border-pink-100 p-5 space-y-4">
+
+      <div class="flex justify-between font-bold text-lg">
+        <span class="text-slate-700">Total</span>
+        <span id="cart-total" class="text-pink-600">Rp 0</span>
+      </div>
+
+      <!-- FORM PEMBELI -->
+      <form id="checkout-form"
+        onsubmit="handleCheckout(event)"
+        class="space-y-3">
+
+        <div>
+          <label class="text-xs font-bold text-slate-600">
+            Nama Lengkap
+          </label>
+
+          <input id="cust-name"
+            type="text"
+            required
+            maxlength="100"
+            class="w-full mt-1 border border-pink-200 rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-pink-300"
+            placeholder="Masukkan nama kamu">
+        </div>
+
+        <div>
+          <label class="text-xs font-bold text-slate-600">
+            Nomor WhatsApp
+          </label>
+
+          <input id="cust-phone"
+            type="tel"
+            required
+            maxlength="20"
+            class="w-full mt-1 border border-pink-200 rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-pink-300"
+            placeholder="08xxxxxxxxxx">
+        </div>
+
+        <div>
+          <label class="text-xs font-bold text-slate-600">
+            Alamat Lengkap
+          </label>
+
+          <textarea id="cust-address"
+            required
+            maxlength="500"
+            rows="2"
+            class="w-full mt-1 border border-pink-200 rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-pink-300"
+            placeholder="Masukkan alamat pengiriman"></textarea>
+        </div>
+
+        <button type="submit"
+          id="btn-submit"
+          class="w-full pink-button text-white font-bold py-3 rounded-xl shadow-md">
+          Checkout via WhatsApp 💗
+        </button>
+
+      </form>
+
+      <p class="text-[10px] text-center text-slate-400">
+        Terima kasih telah berbelanja di Pink Blossom Store ♡
+      </p>
+
+    </div>
+  </div>
+</div>
+
+<!-- JAVASCRIPT -->
+<script>
+
+// ==========================================
+// PENGATURAN TOKO ONLINE
+// ==========================================
+
+// Masukkan URL Google Apps Script jika ingin
+// menghubungkan katalog dengan Google Sheets.
+
+const API_URL = "https://script.google.com/macros/s/AKfycbyz0prAoksjN_h5f-pFyBpQQKrvQDPOHT8gJGkJ1JKOrUmFATFbW32bMRRlfrIOfjjk/exec";
+
+// Nomor WhatsApp Admin
+const WA_ADMIN = "6285337254613";
+
+// Instagram toko
+const INSTAGRAM = "https://www.instagram.com/fashion.store_30/";
+
+// Data produk dan keranjang
+let products = [];
+let cart = [];
+
+// Format rupiah
+const rupiah = value =>
+  "Rp " + Number(value || 0).toLocaleString("id-ID");
+
+// Mengamankan teks produk
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
+
+// Memeriksa alamat foto
+function validPhoto(url) {
+  try {
+    const parsed = new URL(url);
+
+    return ["http:", "https:"].includes(parsed.protocol)
+      ? parsed.href
+      : "";
+
+  } catch {
+    return "";
+  }
+}
+
+// ==========================================
+// MEMUAT PRODUK DARI GOOGLE SHEETS
+// ==========================================
+
+async function loadProducts() {
+
+  const loading = document.getElementById("product-loading");
+  const error = document.getElementById("product-error");
+
+  loading.classList.remove("hidden");
+  error.classList.add("hidden");
+
+  document.getElementById("product-grid").classList.add("hidden");
+
+  try {
+
+    if (API_URL.includes("MASUKKAN_URL")) {
+      throw new Error("URL database belum diatur");
+    }
+
+    const response = await fetch(API_URL);
+
+    if (!response.ok) {
+      throw new Error("Gagal mengambil data");
+    }
+
+    const json = await response.json();
+
+    if (!json.data || !Array.isArray(json.data)) {
+      throw new Error("Format data tidak sesuai");
+    }
+
+    products = json.data;
+
+    renderProducts();
+
+  } catch (err) {
+
+    console.error(err);
+
+    loading.classList.add("hidden");
+    error.classList.remove("hidden");
+
+  }
+}
+
+// ==========================================
+// MENAMPILKAN PRODUK
+// ==========================================
+
+function renderProducts() {
+
+  const grid = document.getElementById("product-grid");
+  const loading = document.getElementById("product-loading");
+  const empty = document.getElementById("empty-products");
+
+  grid.innerHTML = "";
+
+  loading.classList.add("hidden");
+
+  if (products.length === 0) {
+
+    grid.classList.add("hidden");
+    empty.classList.remove("hidden");
+
+    return;
+  }
+
+  empty.classList.add("hidden");
+
+  products.forEach(p => {
+
+    const name = escapeHTML(p.nama);
+    const category = escapeHTML(p.kategori || "Umum");
+    const description = escapeHTML(p.deskripsi || "Produk pilihan kami.");
+
+    const stock = Math.max(0, Number(p.stok) || 0);
+    const price = Number(p.harga) || 0;
+    const photo = validPhoto(p.foto);
+
+    const card = document.createElement("div");
+
+    card.className =
+      "product-card bg-white rounded-2xl overflow-hidden border border-pink-100 shadow-sm flex flex-col";
+
+    card.innerHTML = `
+
+      <div class="relative bg-pink-50 h-52 overflow-hidden">
+
+        <img
+          src="${photo || 'https://placehold.co/500x400/fce7f0/c56d94?text=Pink+Blossom'}"
+          alt="${name}"
+          class="w-full h-full object-cover"
+          onerror="this.onerror=null;this.src='https://placehold.co/500x400/fce7f0/c56d94?text=No+Image'">
+
+        <span class="absolute top-3 left-3 bg-white/90 text-pink-600 text-[10px] font-bold px-3 py-1.5 rounded-full">
+          ♡ ${category}
+        </span>
+
+      </div>
+
+      <div class="p-4 flex-1 flex flex-col justify-between">
+
+        <div>
+
+          <h3 class="font-bold text-slate-800 text-base">
+            ${name}
+          </h3>
+
+          <p class="text-xs text-slate-500 mt-2 leading-relaxed">
+            ${description}
+          </p>
+
+          <p class="text-xs text-slate-400 mt-3">
+            Stok tersedia:
+            <b class="text-pink-600">${stock}</b>
+          </p>
+
+        </div>
+
+        <div class="mt-4 pt-3 border-t border-pink-100 flex items-center justify-between gap-2">
+
+          <span class="text-pink-600 font-extrabold text-sm">
+            ${rupiah(price)}
+          </span>
+
+          <button
+            class="add-button pink-button text-white text-xs font-bold px-3 py-2 rounded-lg"
+            ${stock <= 0 ? "disabled" : ""}
+            data-product-id="${escapeHTML(p.id)}">
+
+            ${stock <= 0 ? "Stok Habis" : "+ Keranjang"}
+
+          </button>
+
+        </div>
+
+      </div>
+    `;
+
+    card.querySelector(".add-button").addEventListener("click", () => {
+      addToCart(p.id);
+    });
+
+    grid.appendChild(card);
+
+  });
+
+  grid.classList.remove("hidden");
+}
+
+// ==========================================
+// MENAMBAHKAN PRODUK KE KERANJANG
+// ==========================================
+
+function addToCart(id) {
+
+  const product = products.find(
+    p => String(p.id) === String(id)
+  );
+
+  if (!product) return;
+
+  const stock = Number(product.stok) || 0;
+
+  const existing = cart.find(
+    item => String(item.id) === String(id)
+  );
+
+  const quantity = existing ? existing.qty : 0;
+
+  if (quantity >= stock) {
+
+    alert("Maaf, jumlah pembelian melebihi stok tersedia.");
+
+    return;
+  }
+
+  if (existing) {
+
+    existing.qty++;
+
+  } else {
+
+    cart.push({
+      ...product,
+      qty: 1
+    });
+
+  }
+
+  updateCartUI();
+}
+
+// ==========================================
+// UPDATE KERANJANG BELANJA
+// ==========================================
+
+function updateCartUI() {
+
+  const count = cart.reduce(
+    (sum, item) => sum + item.qty, 0
+  );
+
+  document.getElementById("cart-count").innerText = count;
+
+  const container = document.getElementById("cart-items");
+
+  container.innerHTML = "";
+
+  let total = 0;
+
+  if (cart.length === 0) {
+
+    container.innerHTML = `
+
+      <div class="text-center py-12">
+
+        <span class="text-5xl">🛍️</span>
+
+        <p class="text-pink-600 font-bold mt-4">
+          Keranjang masih kosong
+        </p>
+
+        <p class="text-xs text-slate-400 mt-2">
+          Yuk, pilih produk favoritmu!
+        </p>
+
+      </div>
+
+    `;
+  }
+
+  cart.forEach((item, index) => {
+
+    const subtotal = Number(item.harga) * item.qty;
+
+    total += subtotal;
+
+    const div = document.createElement("div");
+
+    div.className =
+      "bg-pink-50 rounded-xl p-3 border border-pink-100 flex justify-between items-center gap-3";
+
+    div.innerHTML = `
+
+      <div class="min-w-0">
+
+        <p class="font-bold text-sm text-slate-700">
+          ${escapeHTML(item.nama)}
+        </p>
+
+        <p class="text-xs text-slate-500 mt-1">
+          ${rupiah(item.harga)} × ${item.qty}
+        </p>
+
+        <p class="text-xs text-pink-600 font-bold mt-1">
+          ${rupiah(subtotal)}
+        </p>
+
+      </div>
+
+      <button class="remove-item text-xs font-bold text-rose-500 hover:text-rose-700">
+        Hapus
+      </button>
+
+    `;
+
+    div.querySelector(".remove-item").addEventListener("click", () => {
+
+      cart.splice(index, 1);
+
+      updateCartUI();
+
+    });
+
+    container.appendChild(div);
+
+  });
+
+  document.getElementById("cart-total").innerText = rupiah(total);
+}
+
+// ==========================================
+// MEMBUKA DAN MENUTUP KERANJANG
+// ==========================================
+
+function toggleCart() {
+
+  const modal = document.getElementById("cart-modal");
+
+  modal.classList.toggle("hidden");
+  modal.classList.toggle("flex");
+
+}
+
+// Klik bagian luar untuk menutup keranjang
+document.getElementById("cart-modal").addEventListener("click", e => {
+
+  if (e.target.id === "cart-modal") {
+    toggleCart();
+  }
+
+});
+
+// ==========================================
+// CHECKOUT KE WHATSAPP
+// ==========================================
+
+async function handleCheckout(e) {
+
+  e.preventDefault();
+
+  if (cart.length === 0) {
+
+    alert("Keranjang belanja masih kosong!");
+
+    return;
+  }
+
+  const btn = document.getElementById("btn-submit");
+
+  btn.disabled = true;
+  btn.innerText = "Menyiapkan pesanan...";
+
+  const payload = {
+
+    nama: document.getElementById("cust-name").value.trim(),
+
+    whatsapp: document.getElementById("cust-phone").value.trim(),
+
+    alamat: document.getElementById("cust-address").value.trim(),
+
+    items: cart.map(item => ({
+
+      id: item.id,
+      nama: item.nama,
+      harga: Number(item.harga),
+      qty: item.qty
+
+    })),
+
+    total: cart.reduce(
+      (sum, item) =>
+        sum + Number(item.harga) * item.qty,
+      0
+    )
+
+  };
+
+  const invoice =
+    "PBS-" + Date.now().toString().slice(-8);
+
+  let message = `Halo Pink Blossom Store! 💗
+
+Saya ingin memesan produk berikut:
+
+🧾 Invoice: ${invoice}
+
+👤 Nama: ${payload.nama}
+📱 WhatsApp: ${payload.whatsapp}
+📍 Alamat: ${payload.alamat}
+
+🛍️ DAFTAR PESANAN:
+`;
+
+  payload.items.forEach(item => {
+
+    message += `
+
+• ${item.nama}
+  ${item.qty} x ${rupiah(item.harga)} = ${rupiah(item.harga * item.qty)}`;
+
+  });
+
+  message += `
+
+💰 TOTAL: ${rupiah(payload.total)}
+
+Mohon konfirmasi pesanan dan informasi ongkirnya.
+
+Terima kasih! 💗`;
+
+  // Membuka WhatsApp admin
+  const waURL =
+    `https://wa.me/${WA_ADMIN}?text=${encodeURIComponent(message)}`;
+
+  const waWindow = window.open(waURL, "_blank");
+
+  if (!waWindow) {
+
+    alert("Browser memblokir jendela WhatsApp. Izinkan pop-up atau buka tautan WhatsApp secara manual.");
+
+    btn.disabled = false;
+    btn.innerText = "Checkout via WhatsApp 💗";
+
+    return;
+  }
+
+  // Mengirim data pesanan ke Google Sheets.
+  // Perlu Apps Script yang sudah dipublikasikan sebagai Web App.
+  if (!API_URL.includes("MASUKKAN_URL")) {
+
+    try {
+
+      await fetch(API_URL, {
+
+        method: "POST",
+
+        mode: "no-cors",
+
+        headers: {
+          "Content-Type": "text/plain;charset=utf-8"
+        },
+
+        body: JSON.stringify({
+          ...payload,
+          invoice: invoice
+        })
+
+      });
+
+    } catch (error) {
+
+      console.error("Pengiriman database gagal:", error);
+
+      alert("WhatsApp sudah dibuka, tetapi pengiriman ke database belum dapat dipastikan.");
+
+    }
+  }
+
+  // Mengosongkan keranjang
+  cart = [];
+
+  updateCartUI();
+
+  document.getElementById("checkout-form").reset();
+
+  toggleCart();
+
+  btn.disabled = false;
+
+  btn.innerText = "Checkout via WhatsApp 💗";
+
+}
+
+// ==========================================
+// MENJALANKAN WEBSITE
+// ==========================================
+
+updateCartUI();
+
+loadProducts();
+
+</script>
+
+</body>
+</html>
